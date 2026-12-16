@@ -1,0 +1,39 @@
+{
+  "name": "ai-signal-bot",
+  "version": "1.0.0",
+  "description": "AI SIGNAL BOT Desktop Application",
+  "main": "main.js",
+  "author": "AOS",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^34.5.8",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.aos.aisignalbot",
+    "productName": "AI SIGNAL BOT",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json"
+    ],
+    "win": {
+      "icon": "AI-SIGNAL-BOT-icon.ico",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AI SIGNAL BOT"
+    }
+  }
+}
